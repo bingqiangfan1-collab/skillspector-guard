@@ -1,0 +1,44 @@
+# Python
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Build and packaging
+dist/
+build/
+*.egg-info/
+*.egg
+*.whl
+.eggs/
+
+# Local tests, benchmark artifacts and verification logs
+bench/
+release-verification/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Local allowlists and sensitive configuration
+allowlist.json
+*.allowlist.json
+.allowlist-*.tmp
+.env
+.env.*
+.pypirc
+
+# Local reports
+/report.md
+/report.json
+
+# Editors and operating systems
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db

@@ -1,0 +1,98 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+# PyPI would reject "skillguard" as too similar to the existing project "skill-guard".
+# The distribution is therefore named "skillspector-guard"; the CLI and import name remain "skillguard".
+name = "skillspector-guard"
+version = "0.1.0"
+description = "An opinionated local security gate for AI agent skills, built on top of NVIDIA/SkillSpector."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.12"
+keywords = [
+  "ai-agents",
+  "agent-skills",
+  "security",
+  "static-analysis",
+  "prompt-injection",
+  "supply-chain",
+  "skillspector",
+  "cli",
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Information Technology",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
+  "Topic :: Security",
+  "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = ["skillspector>=2.14.0"]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff", "build", "twine"]
+
+[project.scripts]
+skillguard = "skillguard.cli:main"
+
+# Replace bingqiangfan1-collab with your GitHub username or organization before publishing.
+[project.urls]
+Homepage = "https://github.com/bingqiangfan1-collab/skillspector-guard"
+Repository = "https://github.com/bingqiangfan1-collab/skillspector-guard"
+Issues = "https://github.com/bingqiangfan1-collab/skillspector-guard/issues"
+Changelog = "https://github.com/bingqiangfan1-collab/skillspector-guard/blob/main/CHANGELOG.md"
+
+[tool.hatch.build]
+exclude = [
+  "/bench",
+  "/dist",
+  "/build",
+  "/.venv",
+  "/release-verification",
+  "**/__pycache__",
+  "**/*.py[cod]",
+  "**/*.egg-info",
+  "**/.pytest_cache",
+  "**/.ruff_cache",
+  "**/allowlist.json",
+  "**/.env",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/skillguard"]
+
+[tool.hatch.build.targets.sdist]
+only-include = [
+  "src/skillguard",
+  "tests",
+  "scripts",
+  "README.md",
+  "README.zh-CN.md",
+  "BENCHMARK.md",
+  "LICENSE",
+  "NOTICE",
+  "CHANGELOG.md",
+  "CONTRIBUTING.md",
+  "pyproject.toml",
+  ".gitignore",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E9", "F63", "F7", "F82", "F811", "F401", "B006"]
