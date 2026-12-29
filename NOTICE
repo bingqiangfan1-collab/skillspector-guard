@@ -1,0 +1,15 @@
+skillguard
+Copyright 2026 skillguard contributors
+
+This project is distributed on PyPI as "skillspector-guard" and is licensed
+under the Apache License, Version 2.0.
+
+skillguard depends on and extends NVIDIA/SkillSpector
+(https://github.com/NVIDIA/SkillSpector), which is licensed under the
+Apache License, Version 2.0.
+Copyright 2026 NVIDIA CORPORATION & AFFILIATES.
+
+SkillSpector is installed as a separate dependency and invoked as a subprocess.
+skillguard is an independent project and is not affiliated with, sponsored by,
+or endorsed by NVIDIA. "NVIDIA" and related names are trademarks of their
+respective owners.
